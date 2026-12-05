@@ -1,1 +1,378 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1a">
+  <meta name="description" content="FINORA - Smart Personal Finance Manager">
+  <title>FINORA | Smart Finance Manager</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- FINORA LOGIN SCREEN -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo">F</div>
+
+    <h1 id="authTitle">Welcome to FINORA</h1>
+    <p class="auth-subtitle" id="authSubtitle">
+      Manage your money smarter.
+    </p>
+
+    <form id="authForm">
+      <div id="nameField" hidden>
+        <label for="authName">Full Name</label>
+        <input id="authName" type="text" placeholder="Your name">
+      </div>
+
+      <label for="authEmail">Email Address</label>
+      <input id="authEmail" type="email"
+        placeholder="Enter your email" required>
+
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password"
+        placeholder="Enter password" minlength="6" required>
+
+      <button class="auth-submit" id="authSubmit" type="submit">
+        Login
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      <span id="switchText">Don't have an account?</span>
+      <button type="button" id="authSwitch">Sign Up</button>
+    </p>
+
+    <p class="auth-message" id="authMessage"></p>
+  </div>
+</div>
+
+<div class="app-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">F</div>
+      <div>
+        <h2>FINORA</h2>
+        <small>SMART FINANCE</small>
+      </div>
+    </div>
+
+    <div class="menu-label">MENU</div>
+
+    <nav class="navigation">
+      <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+      <a href="#transactions" class="nav-link">↔ Transactions</a>
+      <a href="#budgets" class="nav-link">▤ Budgets</a>
+      <a href="#savings" class="nav-link">◎ Savings Goals</a>
+      <a href="#analytics" class="nav-link">▥ Analytics</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="#settings" class="nav-link">⚙ Settings</a>
+      <div class="sidebar-note">
+        <div>✦</div>
+        <h3>Smart Money</h3>
+        <p>Build better financial habits every day.</p>
+      </div>
+      <p class="copyright">© 2026 FINORA</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="dashboardContent" hidden>
+    <header class="topbar">
+      <div>
+        <p class="breadcrumb">Pages / Dashboard</p>
+        <h2>Dashboard</h2>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☀</button>
+        <button class="icon-btn" id="notificationBtn" aria-label="Notifications">♧</button>
+        <div class="user-profile">
+          <div class="avatar">U</div>
+          <div>
+            <strong>My Account</strong>
+            <small>Personal Finance</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="dashboard" class="page-section">
+
+      <div class="welcome">
+        <div>
+          <p class="muted">WELCOME BACK 👋</p>
+          <h1>Financial Overview</h1>
+          <p>Track your money. Plan your future.</p>
+        </div>
+        <div class="date-display" id="currentDate">Today</div>
+      </div>
+
+      <!-- SUMMARY CARDS -->
+      <div class="stats-grid">
+
+        <article class="stat-card balance-card">
+          <div class="stat-top">
+            <span>Total Balance</span>
+            <span class="stat-icon">◈</span>
+          </div>
+          <h2 id="totalBalance">ETB 0.00</h2>
+          <p class="stat-caption">Your available balance</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total Income</span>
+            <span class="stat-icon green">↗</span>
+          </div>
+          <h2 id="totalIncome">ETB 0.00</h2>
+          <p class="stat-caption">Money received</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total Expenses</span>
+            <span class="stat-icon red">↘</span>
+          </div>
+          <h2 id="totalExpense">ETB 0.00</h2>
+          <p class="stat-caption">Money spent</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Savings Rate</span>
+            <span class="stat-icon purple">◎</span>
+          </div>
+          <h2 id="savingsRate">0%</h2>
+          <p class="stat-caption">Income saved</p>
+        </article>
+
+      </div>
+
+      <!-- CHARTS -->
+      <div class="dashboard-grid">
+
+        <section class="panel chart-panel" id="analytics">
+          <div class="panel-heading">
+            <div>
+              <h3>Financial Analytics</h3>
+              <p>Income vs expenses</p>
+            </div>
+            <select id="chartPeriod" aria-label="Chart period">
+              <option value="7">Last 7 days</option>
+              <option value="30">Last 30 days</option>
+            </select>
+          </div>
+          <div class="chart-container">
+            <canvas id="financeChart"></canvas>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Expense Breakdown</h3>
+              <p>Where your money goes</p>
+            </div>
+          </div>
+          <div class="chart-container doughnut-container">
+            <canvas id="expenseChart"></canvas>
+          </div>
+          <div id="expenseLegend" class="legend"></div>
+        </section>
+
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <section class="panel quick-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Quick Actions</h3>
+            <p>Manage your money easily</p>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="quick-btn" onclick="openTransaction('income')">
+            <span class="quick-icon green-bg">＋</span>
+            <span>Add Income</span>
+          </button>
+
+          <button class="quick-btn" onclick="openTransaction('expense')">
+            <span class="quick-icon red-bg">－</span>
+            <span>Add Expense</span>
+          </button>
+
+          <button class="quick-btn" onclick="document.querySelector('#budgets').scrollIntoView()">
+            <span class="quick-icon blue-bg">▤</span>
+            <span>Set Budget</span>
+          </button>
+
+          <button class="quick-btn" onclick="document.querySelector('#savings').scrollIntoView()">
+            <span class="quick-icon purple-bg">◎</span>
+            <span>Save Money</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section class="panel" id="transactions">
+        <div class="panel-heading">
+          <div>
+            <h3>Recent Transactions</h3>
+            <p>Your latest financial activities</p>
+          </div>
+          <button class="outline-btn" id="exportBtn">↓ Export CSV</button>
+        </div>
+
+        <input type="search" id="searchTransaction"
+          placeholder="Search transactions...">
+
+        <div class="filter-row">
+          <select id="filterType">
+            <option value="all">All transactions</option>
+            <option value="income">Income</option>
+            <option value="expense">Expenses</option>
+          </select>
+        </div>
+
+        <div id="transactionList">
+          <div class="empty-state">
+            <div>↔</div>
+            <h3>No transactions yet</h3>
+            <p>Add your first transaction to get started.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUDGET -->
+      <section class="panel" id="budgets">
+        <div class="panel-heading">
+          <div>
+            <h3>Monthly Budget</h3>
+            <p>Control your spending</p>
+          </div>
+        </div>
+
+        <form id="budgetForm" class="form-grid">
+          <input id="budgetAmount" type="number"
+            placeholder="Monthly budget (ETB)"
+            min="0.01" step="0.01" required>
+          <button type="submit">Save Budget</button>
+        </form>
+
+        <div id="budgetDisplay">
+          <p class="muted">No budget set yet.</p>
+        </div>
+      </section>
+
+      <!-- SAVINGS -->
+      <section class="panel" id="savings">
+        <div class="panel-heading">
+          <div>
+            <h3>Savings Goals</h3>
+            <p>Make your dreams achievable</p>
+          </div>
+        </div>
+
+        <form id="savingsForm" class="form-grid">
+          <input id="goalName" type="text"
+            placeholder="Goal name" required>
+          <input id="goalAmount" type="number"
+            placeholder="Target amount (ETB)"
+            min="0.01" step="0.01" required>
+          <button type="submit">Create Goal</button>
+        </form>
+
+        <div id="savingsList">
+          <p class="muted">No savings goals yet.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="panel" id="settings">
+        <div class="panel-heading">
+          <div>
+            <h3>Settings</h3>
+            <p>Manage your preferences</p>
+          </div>
+        </div>
+        <button class="outline-btn" id="clearDataBtn">
+          Clear all local data
+        </button>
+        <p class="muted settings-note">
+          Your information is currently stored on this device.
+        </p>
+      </section>
+
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 FINORA. Smart Money, Better Future.</p>
+    </footer>
+
+  </main>
+</div>
+
+<!-- TRANSACTION MODAL -->
+<div class="modal" id="transactionModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Add Transaction</h2>
+      <button type="button" id="closeModal" aria-label="Close">×</button>
+    </div>
+
+    <form id="transactionForm">
+      <label for="description">Description</label>
+      <input id="description" type="text"
+        placeholder="e.g. Salary, Food, Transport" required>
+
+      <label for="amount">Amount (ETB)</label>
+      <input id="amount" type="number"
+        placeholder="Enter amount" min="0.01"
+        step="0.01" required>
+
+      <label for="type">Transaction Type</label>
+      <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="Salary">Salary</option>
+        <option value="Business">Business</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Education">Education</option>
+        <option value="Health">Health</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="transactionDate">Date</label>
+      <input id="transactionDate" type="date" required>
+
+      <button type="submit" class="primary-btn">Save Transaction</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
